@@ -19,30 +19,35 @@
 
 # tern
 
-**`tern`** is a lightweight and versatile Go package designed to streamline conditional logic with concise ternary expressions, helping you write clean, expressive, and maintainable code with ease.
+Lightweight and adaptable Go package for streamlined condition-based logic with elegant tern expressions.
 
-## README
+---
+
+<!-- TEMPLATE (EN) BEGIN: LANGUAGE NAVIGATION -->
+## CHINESE README
 
 [中文说明](README.zh.md)
+<!-- TEMPLATE (EN) END: LANGUAGE NAVIGATION -->
 
-## Features
+## Main Features
 
-- **Generic Support**: Fully leverages Go’s generics for type safety and flexibility across various data types.
-- **Flexible Logic**: Provides robust support for both boolean conditions and conditional functions.
-- **Lazy Evaluation**: Optimizes performance by computing values only when necessary through deferred execution.
-- **Zero Value Handling**: Offers utilities to return default zero values for any type when no fallback is supplied.
+🎯 **Generic Tern Operations**: Type-safe condition-based expressions with comprehensive generic support  
+⚡ **Deferred Evaluation**: Deferred execution with function-based parameters to optimize performance  
+🔄 **Adaptable Conditions**: Support for both boolean and function-based condition-based evaluation  
+🌍 **Zero-Value Handling**: Auto zero-value fallbacks and dedicated zero-value comparison utilities  
+📋 **Multiple Evaluation Modes**: Direct values, functions, and zero-value aware operations
 
 ## Installation
 
-```sh
-go get github.com/yyle88/tern
+```bash
+go install github.com/yyle88/tern@latest
 ```
 
-## Usage
+## Quick Start
 
-The `tern` package provides multiple helper functions tailored to handle various conditional scenarios.
+### Basic Tern Operations
 
-### Basic Usage
+This example demonstrates the core tern expression features with different evaluation modes.
 
 ```go
 package main
@@ -53,7 +58,7 @@ import (
 )
 
 func main() {
-	// Basic conditional selection
+	// Basic condition-based selection
 	result := tern.BVV(true, "Option A", "Option B")
 	fmt.Println(result) // Output: Option A
 
@@ -63,82 +68,15 @@ func main() {
 
 	// Handling zero values as fallback
 	result = tern.BV(false, "Fallback")
-	fmt.Println(result) // Output: (empty string)
+	fmt.Println(result) // Output: (blank string)
 }
 ```
 
-### Function Overview
+⬆️ **Source:** [Source](internal/demos/demo1x/main.go)
 
-Here is an overview of the functions provided by the `tern` package:
+### Zero-Value Comparison
 
-| **Function** | **Condition Type** | **Primary Value**        | **Fallback Value**       |
-|--------------|--------------------|--------------------------|--------------------------|
-| `BVV`        | `bool`             | Direct value             | Direct value             |
-| `BVF`        | `bool`             | Direct value             | Function returning value |
-| `BFV`        | `bool`             | Function returning value | Direct value             |
-| `BFF`        | `bool`             | Function returning value | Function returning value |
-| `FVV`        | `func() bool`      | Direct value             | Direct value             |
-| `FVF`        | `func() bool`      | Direct value             | Function returning value |
-| `FFV`        | `func() bool`      | Function returning value | Direct value             |
-| `FFF`        | `func() bool`      | Function returning value | Function returning value |
-
-### Lazy Evaluation Example
-
-Deferred execution ensures unnecessary computations are avoided, making your code more efficient:
-
-```go
-func expensiveComputation() string {
-	fmt.Println("Computing...")
-	return "Heavy Result"
-}
-
-result := tern.BVF(false, "Default", expensiveComputation)
-// Output: Default (expensiveComputation is not executed)
-```
-
-### Working with Zero Values
-
-The package provides `Zero[T]()`, a utility that returns the zero value for any generic type:
-
-```go
-package main
-
-import (
-	"fmt"
-	"github.com/yyle88/tern"
-)
-
-func main() {
-	fmt.Println(tern.Zero[int]())    // Output: 0
-	fmt.Println(tern.Zero[string]()) // Output: (empty string)
-}
-```
-
----
-
-### Handling Zero-Value Fallbacks
-
-The package includes functions that automatically handle zero values when the condition is not met:
-
-| **Function** | **Condition Type** | **Primary Value**        | **Fallback Value**       |
-|--------------|--------------------|--------------------------|--------------------------|
-| `BV`         | `bool`             | Direct value             | Zero value of type `T`   |
-| `BF`         | `bool`             | Function returning value | Zero value of type `T`   |
-| `FV`         | `func() bool`      | Direct value             | Zero value of type `T`   |
-| `FF`         | `func() bool`      | Function returning value | Zero value of type `T`   |
-
----
-
-### Additional Utilities in the `zerotern` Package
-
-The `zerotern` subpackage extends `tern` with specialized utilities for comparing values to their zero value, adding more control for fallback scenarios.
-
-| **Function** | **Comparison Type** | **Primary Value**        | **Fallback Value**       |
-|--------------|---------------------|--------------------------|--------------------------|
-| `VV`         | Direct comparison   | Direct value             | Direct value             |
-| `VF`         | Direct comparison   | Direct value             | Function returning value |
-
-#### Example: Using `VV` and `VF`
+The `zerotern` subpackage provides utilities for zero-value aware condition-based logic.
 
 ```go
 package main
@@ -149,26 +87,90 @@ import (
 )
 
 func main() {
-	// Direct comparison
+	// Direct zero-value comparison
 	result := zerotern.VV("non-zero", "fallback")
 	fmt.Println(result) // Output: non-zero
 
-	// Fallback with function
+	// Function-based fallback for zero values
 	result = zerotern.VF("", func() string { return "fallback func" })
 	fmt.Println(result) // Output: fallback func
 }
 ```
 
----
+⬆️ **Source:** [Source](internal/demos/demo2x/main.go)
 
-### Pointer-Based Utility Functions in `zerotern`
+## Function Overview
 
-| **Function** | **Pointer Handling**    | **Fallback Value**       |
+The `tern` package provides comprehensive condition-based evaluation functions:
+
+### Core Tern Functions
+
+| **Function** | **Condition Type** | **Main Value**        | **Fallback Value**       |
+|--------------|--------------------|--------------------------|--------------------------|
+| `BVV`        | `bool`             | Direct value             | Direct value             |
+| `BVF`        | `bool`             | Direct value             | Function returning value |
+| `BFV`        | `bool`             | Function returning value | Direct value             |
+| `BFF`        | `bool`             | Function returning value | Function returning value |
+| `FVV`        | `func() bool`      | Direct value             | Direct value             |
+| `FVF`        | `func() bool`      | Direct value             | Function returning value |
+| `FFV`        | `func() bool`      | Function returning value | Direct value             |
+| `FFF`        | `func() bool`      | Function returning value | Function returning value |
+
+### Zero-Value Fallback Functions
+
+| **Function** | **Condition Type** | **Main Value**        | **Fallback Value**       |
+|--------------|--------------------|--------------------------|--------------------------|
+| `BV`         | `bool`             | Direct value             | Zero value of type `T`   |
+| `BF`         | `bool`             | Function returning value | Zero value of type `T`   |
+| `FV`         | `func() bool`      | Direct value             | Zero value of type `T`   |
+| `FF`         | `func() bool`      | Function returning value | Zero value of type `T`   |
+
+## Advanced Usage
+
+### Deferred Evaluation Benefits
+
+**Performance optimization through deferred execution:**
+
+```go
+func expensiveComputation() string {
+	fmt.Println("Computing...")
+	return "Complex Result"
+}
+
+result := tern.BVF(false, "Default", expensiveComputation)
+// Output: Default (expensiveComputation is not executed)
+```
+
+### Working with Zero Values
+
+**Get zero value for all generic types:**
+
+```go
+fmt.Println(tern.Zero[int]())    // Output: 0
+fmt.Println(tern.Zero[string]()) // Output: (blank string)
+```
+
+### Zero-Value Comparison Package (`zerotern`)
+
+The `zerotern` subpackage provides dedicated utilities for zero-value aware operations:
+
+| **Function** | **Comparison Type** | **Main Value**        | **Fallback Value**       |
+|--------------|---------------------|--------------------------|--------------------------|
+| `VV`         | Direct comparison   | Direct value             | Direct value             |
+| `VF`         | Direct comparison   | Direct value             | Function returning value |
+| `FV`         | Function comparison | Function returning value | Direct value             |
+| `FF`         | Function comparison | Function returning value | Function returning value |
+
+### Ref Utilities (`zerotern`)
+
+| **Function** | **Ref Handling**    | **Fallback Value**       |
 |--------------|-------------------------|--------------------------|
-| `SetPV`      | Pointer to direct value | Direct value             |
-| `SetPF`      | Pointer to direct value | Function returning value |
+| `SetPV`      | Ref to direct value | Direct value             |
+| `SetPF`      | Ref to direct value | Function returning value |
 
-#### Example: Using `SetPV` and `SetPF`
+#### Example: Ref Operations
+
+**Set ref values with zero-value awareness:**
 
 ```go
 package main
@@ -185,41 +187,82 @@ func main() {
 
 	value = 7
 	zerotern.SetPF(&value, func() int { return 99 })
-	fmt.Println(value) // Output: 7
+	fmt.Println(value) // Output: 7 (not changed since now non-zero)
 }
 ```
 
----
+⬆️ **Source:** [Source](internal/demos/demo3x/main.go)
 
-### Why Choose `tern`?
+## What makes `tern` unique?
 
-1. **Improved Readability**: Simplifies conditional logic with concise and clear expressions.
-2. **Performance Optimization**: Lazy evaluation avoids unnecessary computations.
-3. **Type Safety**: Leverages Go’s generics for maximum flexibility and reliability.
-4. **Versatility**: Supports a wide range of scenarios, including pointer handling and zero-value fallbacks.
+1. **Enhanced Code clearness**: Simplifies condition-based logic with concise expressions
+2. **Performance Optimization**: Deferred evaluation avoids needless computations  
+3. **Type Protection**: Leverages Go's generics for maximum adaptiveness and robustness
+4. **Comprehensive Coverage**: Supports various condition-based scenarios including zero-value handling
+5. **Simple Integration**: Drop-in replacement for complex if-else chains
 
-## Contributing
+<!-- TEMPLATE (EN) BEGIN: STANDARD PROJECT FOOTER -->
+<!-- VERSION 2025-09-06 04:53:24.895249 +0000 UTC -->
 
-Contributions are welcome! Feel free to report issues, suggest improvements, or submit pull requests on [GitHub](https://github.com/yyle88/tern).
-
-## License
+## 📄 License
 
 MIT License. See [LICENSE](LICENSE).
 
 ---
 
-## Contributing
+## 🤝 Contributing
 
-Feel free to contribute or improve the package! Stars and pull requests are always welcome!
+Contributions are welcome! Report bugs, suggest features, and contribute code:
 
-Thank you for using `tern`!
+- 🐛 **Found a bug?** Open an issue on GitHub with reproduction steps
+- 💡 **Have a feature idea?** Create an issue to discuss the suggestion
+- 📖 **Documentation confusing?** Report it so we can improve
+- 🚀 **Need new features?** Share the use cases to help us understand requirements
+- ⚡ **Performance issue?** Help us optimize through reporting slow operations
+- 🔧 **Configuration problem?** Ask questions about complex setups
+- 📢 **Follow project progress?** Watch the repo to get new releases and features
+- 🌟 **Success stories?** Share how this package improved the workflow
+- 💬 **Feedback?** We welcome suggestions and comments
+
+---
+
+## 🔧 Development
+
+New code contributions, follow this process:
+
+1. **Fork**: Fork the repo on GitHub (using the webpage UI).
+2. **Clone**: Clone the forked project (`git clone https://github.com/yourname/repo-name.git`).
+3. **Navigate**: Navigate to the cloned project (`cd repo-name`)
+4. **Branch**: Create a feature branch (`git checkout -b feature/xxx`).
+5. **Code**: Implement the changes with comprehensive tests
+6. **Testing**: (Golang project) Ensure tests pass (`go test ./...`) and follow Go code style conventions
+7. **Documentation**: Update documentation to support client-facing changes and use significant commit messages
+8. **Stage**: Stage changes (`git add .`)
+9. **Commit**: Commit changes (`git commit -m "Add feature xxx"`) ensuring backward compatible code
+10. **Push**: Push to the branch (`git push origin feature/xxx`).
+11. **PR**: Open a pull request on GitHub (on the GitHub webpage) with detailed description.
+
+Please ensure tests pass and include relevant documentation updates.
+
+---
+
+## 🌟 Support
+
+Welcome to contribute to this project via submitting merge requests and reporting issues.
+
+**Project Support:**
+
+- ⭐ **Give GitHub stars** if this project helps you
+- 🤝 **Share with teammates** and (golang) programming friends
+- 📝 **Write tech blogs** about development tools and workflows - we provide content writing support
+- 🌟 **Join the ecosystem** - committed to supporting open source and the (golang) development scene
+
+**Have Fun Coding with this package!** 🎉
+
+<!-- TEMPLATE (EN) END: STANDARD PROJECT FOOTER -->
 
 ---
 
 ## GitHub Stars
 
-[![starring](https://starchart.cc/yyle88/tern.svg?variant=adaptive)](https://starchart.cc/yyle88/tern)
-
-Give me stars! Thank you!!!
-
----
+[![Stargazers](https://starchart.cc/yyle88/tern.svg?variant=adaptive)](https://starchart.cc/yyle88/tern)

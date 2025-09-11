@@ -1,29 +1,34 @@
-## tern
+# tern
 
-**`tern`** 是一个轻量级且多功能的 Go 包，通过简洁的三元表达式简化条件逻辑，让您可以轻松编写清晰、简洁、可维护的代码。
+轻量级且多功能的 Go 包，通过优雅的三元表达式简化条件逻辑。
 
-## 说明文档
+---
 
-[English README](README.md)
+<!-- TEMPLATE (ZH) BEGIN: LANGUAGE NAVIGATION -->
+## 英文文档
 
-## 功能特点
+[ENGLISH README](README.md)
+<!-- TEMPLATE (ZH) END: LANGUAGE NAVIGATION -->
 
-- **泛型支持**：充分利用 Go 的泛型，类型安全且可重用，适用于各种数据类型。
-- **灵活逻辑**：支持直接的布尔条件和基于函数的条件判断。
-- **延迟执行**：支持使用函数延迟计算值，仅在需要时计算，有助于提高性能。
-- **零值处理**：提供实用函数，在没有备用值时返回类型的零值。
+## 核心特性
+
+🎯 **泛型三元运算**: 类型安全的条件表达式，全面的泛型支持  
+⚡ **惰性求值**: 基于函数参数的延迟执行，优化性能表现  
+🔄 **灵活条件**: 支持布尔和函数的条件求值模式  
+🌍 **零值处理**: 自动零值回退和专门零值比较工具  
+📋 **多种求值模式**: 支持直接值、函数和零值感知操作
 
 ## 安装
 
-```sh
-go get github.com/yyle88/tern
+```bash
+go install github.com/yyle88/tern@latest
 ```
 
-## 用法
+## 快速开始
 
-`tern` 包为不同条件场景提供了多种辅助函数：
+### 基本三元运算
 
-### 基本用法
+此示例展示了不同求值模式下的核心三元表达式功能。
 
 ```go
 package main
@@ -34,128 +39,119 @@ import (
 )
 
 func main() {
-	// 简单的条件表达式
-	result := tern.BVV(true, "A", "B")
-	fmt.Println(result) // 输出: A
+	// 基本条件选择
+	result := tern.BVV(true, "选项 A", "选项 B")
+	fmt.Println(result) // 输出: 选项 A
 
-	// 使用延迟计算的第二个值
-	result = tern.BVF(false, "A", func() string { return "计算后的B" })
-	fmt.Println(result) // 输出: 计算后的B
+	// 延迟执行回退值
+	result = tern.BVF(false, "默认值", func() string { return "计算回退值" })
+	fmt.Println(result) // 输出: 计算回退值
 
-	// 使用零值作为备用值
-	result = tern.BV(false, "A")
-	fmt.Println(result) // 输出: （空字符串）
+	// 使用零值作为回退
+	result = tern.BV(false, "回退值")
+	fmt.Println(result) // 输出: (空字符串)
 }
 ```
 
-### 可用函数
+⬆️ **源码:** [源码](internal/demos/demo1x/main.go)
 
-以下表格列出了 `tern` 提供的函数，按条件类型和值的计算方法分类：
+### 零值比较
 
-| **函数** | **条件类型**      | **第一个值** | **第二个值** |
-|--------|---------------|----------|----------|
-| `BVV`  | `bool`        | 直接值      | 直接值      |
-| `BVF`  | `bool`        | 直接值      | 函数返回值    |
-| `BFV`  | `bool`        | 函数返回值    | 直接值      |
-| `BFF`  | `bool`        | 函数返回值    | 函数返回值    |
-| `FVV`  | `func() bool` | 直接值      | 直接值      |
-| `FVF`  | `func() bool` | 直接值      | 函数返回值    |
-| `FFV`  | `func() bool` | 函数返回值    | 直接值      |
-| `FFF`  | `func() bool` | 函数返回值    | 函数返回值    |
-
-### 延迟计算示例
-
-使用延迟计算可以避免不必要的开销：
+`zerotern` 子包提供零值感知的条件逻辑工具。
 
 ```go
-func computeHeavyValue() string {
-	fmt.Println("执行复杂计算...")
+package main
+
+import (
+	"fmt"
+	"github.com/yyle88/tern/zerotern"
+)
+
+func main() {
+	// 直接零值比较
+	result := zerotern.VV("非零", "回退值")
+	fmt.Println(result) // 输出: 非零
+
+	// 零值的函数回退
+	result = zerotern.VF("", func() string { return "回退函数" })
+	fmt.Println(result) // 输出: 回退函数
+}
+```
+
+⬆️ **源码:** [源码](internal/demos/demo2x/main.go)
+
+## 函数概览
+
+`tern` 包提供全面的条件求值函数：
+
+### 核心三元函数
+
+| **函数** | **条件类型** | **主值**        | **回退值**        |
+|----------|-------------|-----------------|------------------|
+| `BVV`    | `bool`      | 直接值           | 直接值            |
+| `BVF`    | `bool`      | 直接值           | 函数返回值        |
+| `BFV`    | `bool`      | 函数返回值       | 直接值            |
+| `BFF`    | `bool`      | 函数返回值       | 函数返回值        |
+| `FVV`    | `func() bool` | 直接值         | 直接值            |
+| `FVF`    | `func() bool` | 直接值         | 函数返回值        |
+| `FFV`    | `func() bool` | 函数返回值     | 直接值            |
+| `FFF`    | `func() bool` | 函数返回值     | 函数返回值        |
+
+### 零值回退函数
+
+| **函数** | **条件类型** | **主值**        | **回退值**        |
+|----------|-------------|-----------------|------------------|
+| `BV`     | `bool`      | 直接值           | 类型零值          |
+| `BF`     | `bool`      | 函数返回值       | 类型零值          |
+| `FV`     | `func() bool` | 直接值         | 类型零值          |
+| `FF`     | `func() bool` | 函数返回值     | 类型零值          |
+
+## 高级用法
+
+### 惰性求值优势
+
+**通过延迟执行优化性能：**
+
+```go
+func 昂贵的计算() string {
+	fmt.Println("正在计算...")
 	return "计算结果"
 }
 
-result := tern.BVF(false, "默认值", computeHeavyValue)
-// 输出: 默认值（computeHeavyValue() 未被执行）
+result := tern.BVF(false, "默认值", 昂贵的计算)
+// 输出: 默认值 (昂贵的计算 未执行)
 ```
 
-### 自定义零值
+### 处理零值
 
-`tern` 使用 Go 的 `Zero[T]()` 方法，根据类型自动提供零值：
+**获取任意泛型类型的零值：**
 
 ```go
-package main
-
-import (
-	"fmt"
-	"github.com/yyle88/tern"
-)
-
-func main() {
-	fmt.Println(tern.Zero[int]())    // 输出: 0
-	fmt.Println(tern.Zero[string]()) // 输出: （空字符串）
-}
+fmt.Println(tern.Zero[int]())    // 输出: 0
+fmt.Println(tern.Zero[string]()) // 输出: (空字符串)
 ```
 
----
+### 零值比较包 (`zerotern`)
 
-### 基于零值的备用处理函数
+`zerotern` 子包提供零值感知操作的专门工具：
 
-| **函数** | **条件类型**      | **主值** | **备用值** | **描述**                               |
-|--------|---------------|--------|---------|--------------------------------------|
-| `BV`   | `bool`        | 直接值    | 类型的零值   | 如果条件为真，则返回第一个值；否则返回类型的零值。            |
-| `BF`   | `bool`        | 函数返回值  | 类型的零值   | 如果条件为真，则计算函数并返回结果；否则返回类型的零值。         |
-| `FV`   | `func() bool` | 直接值    | 类型的零值   | 计算条件函数，如果为真，则返回第一个值；否则返回类型的零值。       |
-| `FF`   | `func() bool` | 函数返回值  | 类型的零值   | 计算条件函数，如果为真，则计算第一个函数并返回结果；否则返回类型的零值。 |
+| **函数** | **比较类型** | **主值**        | **回退值**        |
+|----------|-------------|-----------------|------------------|
+| `VV`     | 直接比较     | 直接值           | 直接值            |
+| `VF`     | 直接比较     | 直接值           | 函数返回值        |
+| `FV`     | 函数比较     | 函数返回值       | 直接值            |
+| `FF`     | 函数比较     | 函数返回值       | 函数返回值        |
 
----
+### 指针工具 (`zerotern`)
 
-### 示例
+| **函数** | **指针处理**    | **回退值**        |
+|----------|----------------|------------------|
+| `SetPV`  | 指针到直接值    | 直接值            |
+| `SetPF`  | 指针到直接值    | 函数返回值        |
 
-#### 使用 `BV`
+#### 示例：指针操作
 
-```go
-result := tern.BV(false, "值")
-// 输出: （空字符串，因为条件为假）
-```
-
-#### 使用 `BF`
-
-```go
-result := tern.BF(false, func() string { return "值" })
-// 输出: （空字符串，因为条件为假）
-```
-
-#### 使用 `FV`
-
-```go
-condition := func() bool { return true }
-result := tern.FV(condition, "值")
-// 输出: "值"（因为条件函数返回 true）
-```
-
-#### 使用 `FF`
-
-```go
-condition := func() bool { return false }
-result := tern.FF(condition, func() string { return "值" })
-// 输出: （空字符串，因为条件函数返回 false）
-```
-
----
-
-### `zerotern` 子包中的附加工具函数
-
-`zerotern` 子包扩展了 `tern` 的功能，提供了更多与零值比较相关的实用函数。这些函数支持在输入可能为零值时更清晰地处理默认值。
-
-| **函数** | **比较类型** | **主值** | **备用值** | **描述**                             |
-|--------|----------|--------|---------|------------------------------------|
-| `VV`   | 直接比较     | 直接值    | 直接值     | 如果第一个值不是类型的零值，则返回第一个值；否则返回第二个值。    |
-| `VF`   | 直接比较     | 直接值    | 函数返回值   | 如果第一个值不是类型的零值，则返回第一个值；否则计算函数并返回结果。 |
-
----
-
-### 示例
-
-#### 使用 `VV`
+**具备零值感知的指针设置：**
 
 ```go
 package main
@@ -166,122 +162,88 @@ import (
 )
 
 func main() {
-	result := zerotern.VV("非零值", "备用值")
-	fmt.Println(result) // 输出: "非零值"
+	var value int
+	zerotern.SetPV(&value, 42)
+	fmt.Println(value) // 输出: 42
 
-	result = zerotern.VV("", "备用值")
-	fmt.Println(result) // 输出: "备用值"
+	value = 7
+	zerotern.SetPF(&value, func() int { return 99 })
+	fmt.Println(value) // 输出: 7 (未改变，因为已经是非零值)
 }
 ```
 
-#### 使用 `VF`
+⬆️ **源码:** [源码](internal/demos/demo3x/main.go)
 
-```go
-package main
+## `tern` 的独特之处？
 
-import (
-	"fmt"
-	"github.com/yyle88/tern/zerotern"
-)
+1. **增强代码清晰性**: 用简洁表达式简化条件逻辑
+2. **性能优化**: 惰性求值避免不必要的计算  
+3. **类型保护**: 利用 Go 泛型实现最大适应性和稳健性
+4. **全面覆盖**: 支持包括零值处理在内的各种条件场景
+5. **易于集成**: 复杂 if-else 链的直接替换
 
-func main() {
-	fallbackFunc := func() string { return "函数计算的备用值" }
+<!-- TEMPLATE (ZH) BEGIN: STANDARD PROJECT FOOTER -->
+<!-- VERSION 2025-09-06 04:53:24.895249 +0000 UTC -->
 
-	result := zerotern.VF("非零值", fallbackFunc)
-	fmt.Println(result) // 输出: "非零值"
+## 📄 许可证类型
 
-	result = zerotern.VF("", fallbackFunc)
-	fmt.Println(result) // 输出: "函数计算的备用值"
-}
-```
+MIT 许可证。详见 [LICENSE](LICENSE)。
 
 ---
 
-### 基于指针的工具函数 (`zerotern` 子包)
+## 🤝 项目贡献
 
-`zerotern` 子包提供了一组基于指针的赋值工具函数，用于检查指针内容是否为零值，并根据需要更新其内容。这些函数可以简化对指针类型值的默认处理逻辑。
+非常欢迎贡献代码！报告 BUG、建议功能、贡献代码：
 
-| **函数**  | **参数类型** | **主值** | **备用值** | **描述**                        |
-|---------|----------|--------|---------|-------------------------------|
-| `SetPV` | 指针及备用值   | 指针指向的值 | 直接值     | 如果指针内容为零值，则将指针内容更新为备用值。       |
-| `SetPF` | 指针及备用值   | 指针指向的值 | 函数返回值   | 如果指针内容为零值，则通过函数计算备用值，再更新指针内容。 |
-
----
-
-### 示例
-
-#### 使用 `SetPV`
-
-```go
-package main
-
-import (
-	"fmt"
-	"github.com/yyle88/tern/zerotern"
-)
-
-func main() {
-	value := ""
-	ptr := &value
-
-	zerotern.SetPV(ptr, "备用值")
-	fmt.Println(*ptr) // 输出: "备用值"
-
-	zerotern.SetPV(ptr, "新值")
-	fmt.Println(*ptr) // 输出: "备用值"（因为内容已经非零值）
-}
-```
-
-#### 使用 `SetPF`
-
-```go
-package main
-
-import (
-	"fmt"
-	"github.com/yyle88/tern/zerotern"
-)
-
-func main() {
-	value := ""
-	ptr := &value
-
-	fallbackFunc := func() string { return "函数计算的备用值" }
-
-	zerotern.SetPF(ptr, fallbackFunc)
-	fmt.Println(*ptr) // 输出: "函数计算的备用值"
-
-	zerotern.SetPF(ptr, func() string { return "新计算值" })
-	fmt.Println(*ptr) // 输出: "函数计算的备用值"（因为内容已经非零值）
-}
-```
+- 🐛 **发现问题？** 在 GitHub 上提交问题并附上重现步骤
+- 💡 **功能建议？** 创建 issue 讨论您的想法
+- 📖 **文档疑惑？** 报告问题，帮助我们改进文档
+- 🚀 **需要功能？** 分享使用场景，帮助理解需求
+- ⚡ **性能瓶颈？** 报告慢操作，帮助我们优化性能
+- 🔧 **配置困扰？** 询问复杂设置的相关问题
+- 📢 **关注进展？** 关注仓库以获取新版本和功能
+- 🌟 **成功案例？** 分享这个包如何改善工作流程
+- 💬 **反馈意见？** 欢迎提出建议和意见
 
 ---
 
-通过 `SetPV` 和 `SetPF`，`zerotern` 子包可以有效地处理指针内容的零值逻辑，提供了一种简洁而高效的方式来实现默认值赋值。
+## 🔧 代码贡献
+
+新代码贡献，请遵循此流程：
+
+1. **Fork**：在 GitHub 上 Fork 仓库（使用网页界面）
+2. **克隆**：克隆 Fork 的项目（`git clone https://github.com/yourname/repo-name.git`）
+3. **导航**：进入克隆的项目（`cd repo-name`）
+4. **分支**：创建功能分支（`git checkout -b feature/xxx`）
+5. **编码**：实现您的更改并编写全面的测试
+6. **测试**：（Golang 项目）确保测试通过（`go test ./...`）并遵循 Go 代码风格约定
+7. **文档**：为面向用户的更改更新文档，并使用有意义的提交消息
+8. **暂存**：暂存更改（`git add .`）
+9. **提交**：提交更改（`git commit -m "Add feature xxx"`）确保向后兼容的代码
+10. **推送**：推送到分支（`git push origin feature/xxx`）
+11. **PR**：在 GitHub 上打开 Pull Request（在 GitHub 网页上）并提供详细描述
+
+请确保测试通过并包含相关的文档更新。
 
 ---
 
-## `tern` 有什么优势？
+## 🌟 项目支持
 
-1. **可读性**：简化条件逻辑，代码更加易读。
-2. **灵活性**：同时支持直接值和延迟计算。
-3. **性能优化**：通过延迟计算避免不必要的计算。
-4. **泛型支持**：利用 Go 的泛型，实现灵活且类型安全的逻辑处理。
+非常欢迎通过提交 Pull Request 和报告问题来为此项目做出贡献。
 
-## 参与贡献
+**项目支持：**
 
-欢迎贡献代码！如果您有改进建议或发现了问题，可以在 [GitHub](https://github.com/yyle88/tern) 提交 Issue 或 Pull Request。
+- ⭐ **给予星标**如果项目对您有帮助
+- 🤝 **分享项目**给团队成员和（golang）编程朋友
+- 📝 **撰写博客**关于开发工具和工作流程 - 我们提供写作支持
+- 🌟 **加入生态** - 致力于支持开源和（golang）开发场景
 
-## 许可证
+**使用这个包编程快乐！** 🎉
 
-项目使用 MIT 许可证，详见 [LICENSE](LICENSE) 文件。 
+<!-- TEMPLATE (ZH) END: STANDARD PROJECT FOOTER -->
 
-## 其它
+---
 
-我的函数名很简单。
+## GitHub 标星点赞
 
-## 谢谢
-有兴趣的可以试用。
-
-希望大家给个星星。
+[![Stargazers](https://starchart.cc/yyle88/tern.svg?variant=adaptive)](https://starchart.cc/yyle88/tern)

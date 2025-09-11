@@ -38,3 +38,41 @@ func TestPF(t *testing.T) {
 		return newExample("b")
 	}))
 }
+
+func TestFP(t *testing.T) {
+	compare(t, 1, nulltern.FP(func() *Example[int] {
+		return newExample(1)
+	}, newExample(2)))
+	compare(t, 2, nulltern.FP(func() *Example[int] {
+		return nil
+	}, newExample(2)))
+	compare(t, "a", nulltern.FP(func() *Example[string] {
+		return newExample("a")
+	}, newExample("b")))
+	compare(t, "b", nulltern.FP(func() *Example[string] {
+		return nil
+	}, newExample("b")))
+}
+
+func TestFF(t *testing.T) {
+	compare(t, 1, nulltern.FF(func() *Example[int] {
+		return newExample(1)
+	}, func() *Example[int] {
+		return newExample(2)
+	}))
+	compare(t, 2, nulltern.FF(func() *Example[int] {
+		return nil
+	}, func() *Example[int] {
+		return newExample(2)
+	}))
+	compare(t, "a", nulltern.FF(func() *Example[string] {
+		return newExample("a")
+	}, func() *Example[string] {
+		return newExample("b")
+	}))
+	compare(t, "b", nulltern.FF(func() *Example[string] {
+		return nil
+	}, func() *Example[string] {
+		return newExample("b")
+	}))
+}

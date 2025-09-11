@@ -21,22 +21,74 @@ func TestVCF(t *testing.T) {
 	}))
 }
 
-func TestVFV(t *testing.T) {
-	require.Equal(t, "new", sametern.VFV("old", func() string {
+func TestVMV(t *testing.T) {
+	require.Equal(t, "new", sametern.VMV("old", func() string {
 		return "old"
 	}, "new"))
-	require.Equal(t, "old", sametern.VFV("old", func() string {
+	require.Equal(t, "old", sametern.VMV("old", func() string {
 		return "xxx"
 	}, "new"))
 }
 
-func TestVFF(t *testing.T) {
-	require.Equal(t, "new", sametern.VFF("old", func() string {
+func TestVMF(t *testing.T) {
+	require.Equal(t, "new", sametern.VMF("old", func() string {
 		return "old"
 	}, func() string {
 		return "new"
 	}))
-	require.Equal(t, "old", sametern.VFF("old", func() string {
+	require.Equal(t, "old", sametern.VMF("old", func() string {
+		return "xxx"
+	}, func() string {
+		return "new"
+	}))
+}
+
+func TestFCV(t *testing.T) {
+	require.Equal(t, "new", sametern.FCV(func() string {
+		return "old"
+	}, "old", "new"))
+	require.Equal(t, "old", sametern.FCV(func() string {
+		return "old"
+	}, "xxx", "new"))
+}
+
+func TestFCF(t *testing.T) {
+	require.Equal(t, "new", sametern.FCF(func() string {
+		return "old"
+	}, "old", func() string {
+		return "new"
+	}))
+	require.Equal(t, "old", sametern.FCF(func() string {
+		return "old"
+	}, "xxx", func() string {
+		return "new"
+	}))
+}
+
+func TestFMV(t *testing.T) {
+	require.Equal(t, "new", sametern.FMV(func() string {
+		return "old"
+	}, func() string {
+		return "old"
+	}, "new"))
+	require.Equal(t, "old", sametern.FMV(func() string {
+		return "old"
+	}, func() string {
+		return "xxx"
+	}, "new"))
+}
+
+func TestFMF(t *testing.T) {
+	require.Equal(t, "new", sametern.FMF(func() string {
+		return "old"
+	}, func() string {
+		return "old"
+	}, func() string {
+		return "new"
+	}))
+	require.Equal(t, "old", sametern.FMF(func() string {
+		return "old"
+	}, func() string {
 		return "xxx"
 	}, func() string {
 		return "new"
