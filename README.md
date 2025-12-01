@@ -24,6 +24,7 @@ Lightweight and adaptable Go package for streamlined condition-based logic with 
 ---
 
 <!-- TEMPLATE (EN) BEGIN: LANGUAGE NAVIGATION -->
+
 ## CHINESE README
 
 [中文说明](README.zh.md)
@@ -40,7 +41,7 @@ Lightweight and adaptable Go package for streamlined condition-based logic with 
 ## Installation
 
 ```bash
-go install github.com/yyle88/tern@latest
+go get github.com/yyle88/tern
 ```
 
 ## Quick Start
@@ -99,13 +100,49 @@ func main() {
 
 ⬆️ **Source:** [Source](internal/demos/demo2x/main.go)
 
+### Safe Slice Access
+
+Safely access slice elements without risking a panic.
+
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/yyle88/tern/slicetern"
+)
+
+func main() {
+	slice := []string{"a", "b", "c"}
+
+	// Get the first element
+	first := slicetern.V0(slice)
+	fmt.Println(first) // Output: a
+
+	// Get an element by index
+	second := slicetern.VX(slice, 1)
+	fmt.Println(second) // Output: b
+
+	// Access an out-of-bounds index safely
+	safeAccess := slicetern.VX(slice, 5)
+	fmt.Println(safeAccess) // Output: (blank string)
+
+	// Access an empty slice safely
+	emptySlice := []int{}
+	safeFirst := slicetern.V0(emptySlice)
+	fmt.Println(safeFirst) // Output: 0
+}
+```
+
+⬆️ **Source:** [Source](internal/demos/demo4x/main.go)
+
 ## Function Overview
 
 The `tern` package provides comprehensive condition-based evaluation functions:
 
 ### Core Tern Functions
 
-| **Function** | **Condition Type** | **Main Value**        | **Fallback Value**       |
+| **Function** | **Condition Type** | **Main Value**           | **Fallback Value**       |
 |--------------|--------------------|--------------------------|--------------------------|
 | `BVV`        | `bool`             | Direct value             | Direct value             |
 | `BVF`        | `bool`             | Direct value             | Function returning value |
@@ -118,12 +155,21 @@ The `tern` package provides comprehensive condition-based evaluation functions:
 
 ### Zero-Value Fallback Functions
 
-| **Function** | **Condition Type** | **Main Value**        | **Fallback Value**       |
-|--------------|--------------------|--------------------------|--------------------------|
-| `BV`         | `bool`             | Direct value             | Zero value of type `T`   |
-| `BF`         | `bool`             | Function returning value | Zero value of type `T`   |
-| `FV`         | `func() bool`      | Direct value             | Zero value of type `T`   |
-| `FF`         | `func() bool`      | Function returning value | Zero value of type `T`   |
+| **Function** | **Condition Type** | **Main Value**           | **Fallback Value**     |
+|--------------|--------------------|--------------------------|------------------------|
+| `BV`         | `bool`             | Direct value             | Zero value of type `T` |
+| `BF`         | `bool`             | Function returning value | Zero value of type `T` |
+| `FV`         | `func() bool`      | Direct value             | Zero value of type `T` |
+| `FF`         | `func() bool`      | Function returning value | Zero value of type `T` |
+
+### Slice Accessor Functions (`slicetern`)
+
+Functions for safe access to slice elements.
+
+| **Function** | **Description**                                                                |
+|--------------|--------------------------------------------------------------------------------|
+| `V0`         | Returns the first element of a slice, or the zero value if the slice is blank. |
+| `VX`         | Returns the element at a given index, or the zero value if out of bounds.      |
 
 ## Advanced Usage
 
@@ -146,7 +192,7 @@ result := tern.BVF(false, "Default", expensiveComputation)
 **Get zero value for all generic types:**
 
 ```go
-fmt.Println(tern.Zero[int]())    // Output: 0
+fmt.Println(tern.Zero[int]()) // Output: 0
 fmt.Println(tern.Zero[string]()) // Output: (blank string)
 ```
 
@@ -154,7 +200,7 @@ fmt.Println(tern.Zero[string]()) // Output: (blank string)
 
 The `zerotern` subpackage provides dedicated utilities for zero-value aware operations:
 
-| **Function** | **Comparison Type** | **Main Value**        | **Fallback Value**       |
+| **Function** | **Comparison Type** | **Main Value**           | **Fallback Value**       |
 |--------------|---------------------|--------------------------|--------------------------|
 | `VV`         | Direct comparison   | Direct value             | Direct value             |
 | `VF`         | Direct comparison   | Direct value             | Function returning value |
@@ -164,7 +210,7 @@ The `zerotern` subpackage provides dedicated utilities for zero-value aware oper
 ### Ref Utilities (`zerotern`)
 
 | **Function** | **Ref Handling**    | **Fallback Value**       |
-|--------------|-------------------------|--------------------------|
+|--------------|---------------------|--------------------------|
 | `SetPV`      | Ref to direct value | Direct value             |
 | `SetPF`      | Ref to direct value | Function returning value |
 
@@ -196,26 +242,26 @@ func main() {
 ## What makes `tern` unique?
 
 1. **Enhanced Code clearness**: Simplifies condition-based logic with concise expressions
-2. **Performance Optimization**: Deferred evaluation avoids needless computations  
+2. **Performance Optimization**: Deferred evaluation avoids needless computations
 3. **Type Protection**: Leverages Go's generics for maximum adaptiveness and robustness
 4. **Comprehensive Coverage**: Supports various condition-based scenarios including zero-value handling
 5. **Simple Integration**: Drop-in replacement for complex if-else chains
 
 <!-- TEMPLATE (EN) BEGIN: STANDARD PROJECT FOOTER -->
-<!-- VERSION 2025-09-06 04:53:24.895249 +0000 UTC -->
+<!-- VERSION 2025-11-25 03:52:28.131064 +0000 UTC -->
 
 ## 📄 License
 
-MIT License. See [LICENSE](LICENSE).
+MIT License - see [LICENSE](LICENSE).
 
 ---
 
-## 🤝 Contributing
+## 💬 Contact & Feedback
 
 Contributions are welcome! Report bugs, suggest features, and contribute code:
 
-- 🐛 **Found a bug?** Open an issue on GitHub with reproduction steps
-- 💡 **Have a feature idea?** Create an issue to discuss the suggestion
+- 🐛 **Mistake reports?** Open an issue on GitHub with reproduction steps
+- 💡 **Fresh ideas?** Create an issue to discuss
 - 📖 **Documentation confusing?** Report it so we can improve
 - 🚀 **Need new features?** Share the use cases to help us understand requirements
 - ⚡ **Performance issue?** Help us optimize through reporting slow operations
@@ -236,11 +282,11 @@ New code contributions, follow this process:
 4. **Branch**: Create a feature branch (`git checkout -b feature/xxx`).
 5. **Code**: Implement the changes with comprehensive tests
 6. **Testing**: (Golang project) Ensure tests pass (`go test ./...`) and follow Go code style conventions
-7. **Documentation**: Update documentation to support client-facing changes and use significant commit messages
+7. **Documentation**: Update documentation to support client-facing changes
 8. **Stage**: Stage changes (`git add .`)
 9. **Commit**: Commit changes (`git commit -m "Add feature xxx"`) ensuring backward compatible code
 10. **Push**: Push to the branch (`git push origin feature/xxx`).
-11. **PR**: Open a pull request on GitHub (on the GitHub webpage) with detailed description.
+11. **PR**: Open a merge request on GitHub (on the GitHub webpage) with detailed description.
 
 Please ensure tests pass and include relevant documentation updates.
 
@@ -257,7 +303,7 @@ Welcome to contribute to this project via submitting merge requests and reportin
 - 📝 **Write tech blogs** about development tools and workflows - we provide content writing support
 - 🌟 **Join the ecosystem** - committed to supporting open source and the (golang) development scene
 
-**Have Fun Coding with this package!** 🎉
+**Have Fun Coding with this package!** 🎉🎉🎉
 
 <!-- TEMPLATE (EN) END: STANDARD PROJECT FOOTER -->
 
