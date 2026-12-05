@@ -10,12 +10,12 @@
 
 ---
 
-[![GitHub Workflow Status (branch)](https://img.shields.io/github/actions/workflow/status/yyle88/tern/release.yml?branch=main&label=BUILD)](https://github.com/yyle88/tern/actions/workflows/release.yml?query=branch%3Amain)
-[![GoDoc](https://pkg.go.dev/badge/github.com/yyle88/tern)](https://pkg.go.dev/github.com/yyle88/tern)
-[![Coverage Status](https://img.shields.io/coveralls/github/yyle88/tern/master.svg)](https://coveralls.io/github/yyle88/tern?branch=main)
+[![GitHub Workflow Status (branch)](https://img.shields.io/github/actions/workflow/status/JawherKl/tern/release.yml?branch=main&label=BUILD)](https://github.com/JawherKl/tern/actions/workflows/release.yml?query=branch%3Amain)
+[![GoDoc](https://pkg.go.dev/badge/github.com/JawherKl/tern)](https://pkg.go.dev/github.com/JawherKl/tern)
+[![Coverage Status](https://img.shields.io/coveralls/github/JawherKl/tern/master.svg)](https://coveralls.io/github/JawherKl/tern?branch=main)
 ![Supported Go Versions](https://img.shields.io/badge/Go-1.22%2C%201.23-lightgrey.svg)
-[![GitHub Release](https://img.shields.io/github/release/yyle88/tern.svg)](https://github.com/yyle88/tern/releases)
-[![Go Report Card](https://goreportcard.com/badge/github.com/yyle88/tern)](https://goreportcard.com/report/github.com/yyle88/tern)
+[![GitHub Release](https://img.shields.io/github/release/JawherKl/tern.svg)](https://github.com/JawherKl/tern/releases)
+[![Go Report Card](https://goreportcard.com/badge/github.com/JawherKl/tern)](https://goreportcard.com/report/github.com/JawherKl/tern)
 
 # tern
 
@@ -41,7 +41,7 @@ Lightweight and adaptable Go package for streamlined condition-based logic with 
 ## Installation
 
 ```bash
-go get github.com/yyle88/tern
+go get github.com/JawherKl/tern
 ```
 
 ## Quick Start
@@ -55,7 +55,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/yyle88/tern"
+	"github.com/JawherKl/tern"
 )
 
 func main() {
@@ -84,7 +84,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/yyle88/tern/zerotern"
+	"github.com/JawherKl/tern/zerotern"
 )
 
 func main() {
@@ -109,7 +109,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/yyle88/tern/slicetern"
+	"github.com/JawherKl/tern/slicetern"
 )
 
 func main() {
@@ -223,7 +223,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/yyle88/tern/zerotern"
+	"github.com/JawherKl/tern/zerotern"
 )
 
 func main() {
