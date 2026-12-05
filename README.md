@@ -12,7 +12,7 @@
 
 [![GitHub Workflow Status (branch)](https://img.shields.io/github/actions/workflow/status/JawherKl/tern/release.yml?branch=main&label=BUILD)](https://github.com/JawherKl/tern/actions/workflows/release.yml?query=branch%3Amain)
 [![GoDoc](https://pkg.go.dev/badge/github.com/JawherKl/tern)](https://pkg.go.dev/github.com/JawherKl/tern)
-[![Coverage Status](https://img.shields.io/coveralls/github/JawherKl/tern/master.svg)](https://coveralls.io/github/JawherKl/tern?branch=main)
+[![Coverage Status](https://coveralls.io/repos/github/JawherKl/tern/badge.svg?branch=main)](https://coveralls.io/github/JawherKl/tern?branch=main)
 ![Supported Go Versions](https://img.shields.io/badge/Go-1.22%2C%201.23-lightgrey.svg)
 [![GitHub Release](https://img.shields.io/github/release/JawherKl/tern.svg)](https://github.com/JawherKl/tern/releases)
 [![Go Report Card](https://goreportcard.com/badge/github.com/JawherKl/tern)](https://goreportcard.com/report/github.com/JawherKl/tern)
