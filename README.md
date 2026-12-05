@@ -311,4 +311,4 @@ Welcome to contribute to this project via submitting merge requests and reportin
 
 ## GitHub Stars
 
-[![Stargazers](https://starchart.cc/yyle88/tern.svg?variant=adaptive)](https://starchart.cc/yyle88/tern)
+[![Stargazers](https://starchart.cc/JawherKl/tern.svg?variant=adaptive)](https://starchart.cc/JawherKl/tern)
